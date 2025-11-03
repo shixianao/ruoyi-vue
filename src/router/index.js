@@ -106,6 +106,39 @@ export const constantRoutes = [
         meta: { title: "调度日志" }
       }
     ]
+  },
+  {
+    path: "/invoice",
+    component: Layout,
+    alwaysShow: true,
+    name: "InvoiceManagement",
+    meta: { title: "发票管理", icon: "invoice" },
+    children: [
+      {
+        path: "list",
+        component: resolve => require(["@/views/invoice/list"], resolve),
+        name: "InvoiceList",
+        meta: { title: "发票列表", noCache: true }
+      },
+      {
+        path: "add",
+        component: resolve => require(["@/views/invoice/add"], resolve),
+        name: "AddInvoice",
+        meta: { title: "新增发票", noCache: true }
+      },
+      {
+        path: "edit/:id(\\d+)",
+        component: resolve => require(["@/views/invoice/edit"], resolve),
+        name: "EditInvoice",
+        meta: { title: "编辑发票", noCache: true, hidden: true }
+      },
+      {
+        path: "detail/:id(\\d+)",
+        component: resolve => require(["@/views/invoice/detail"], resolve),
+        name: "InvoiceDetail",
+        meta: { title: "发票详情", noCache: true, hidden: true }
+      }
+    ]
   }, {
     path: '/bpm',
     component: Layout,
